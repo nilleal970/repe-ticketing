@@ -1,0 +1,11 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+  <h2>Bem-vindo ao REPE</h2>
+  <p>Este é um sistema de vendas de ingressos para eventos cristãos.</p>
+  {% if not user.is_authenticated %}
+    <p><a href="{% url 'login' %}">Entrar como organizador</a></p>
+  {% endif %}
+{% endblock %}

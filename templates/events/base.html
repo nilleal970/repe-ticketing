@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <title>REPE - {% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    <header>
+      <h1>REPE</h1>
+      <nav>
+        <a href="{% url 'home' %}">Início</a> |
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}">Dashboard</a> |
+          <a href="{% url 'logout' %}">Sair</a>
+        {% else %}
+          <a href="{% url 'login' %}">Entrar</a>
+        {% endif %}
+      </nav>
+      <hr>
+    </header>
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <hr>
+      <small>REPE - Sistema de Vendas de Ingressos</small>
+    </footer>
+  </body>
+</html>

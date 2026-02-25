@@ -1,0 +1,12 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h2>Dashboard do Organizador</h2>
+  <p>Olá, {{ request.user.get_username }}! Você está autenticado.</p>
+
+  <p>Ainda não existem eventos — crie pelo Admin por enquanto.</p>
+
+  <p><a href="{% url 'admin:index' %}">Ir para o Admin</a></p>
+{% endblock %}
